@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090914">
+<title>SEINT DEP SHOP</title>
+<style>
+:root{--bg:#090914;--panel:#151528;--panel2:#20203b;--purple:#713cff;--blue:#287bff;--gold:#ffd45a;--muted:#a5a5c2;--green:#28c889}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#29205b 0,#090914 43%);color:#fff;font-family:Arial,sans-serif;padding:16px 14px 92px}
+.wrap{max-width:520px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 18px}.brand{font-weight:900;letter-spacing:1px;font-size:20px}.brand span{color:#a98bff}.avatar{background:#292747;border:1px solid #51438b;border-radius:50%;padding:10px}
+.balance{background:linear-gradient(120deg,#30205e,#171b3d 65%,#142a4c);border:1px solid #51418c;border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 10px 30px #0006}
+.small{font-size:12px;color:var(--muted)}.big{font-size:32px;font-weight:900;color:var(--gold);margin:7px 0 12px}.equiv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.equiv div{background:#09091d88;border-radius:12px;padding:10px;font-size:14px}.actions{display:flex;gap:8px;margin-top:12px}.btn{border:0;border-radius:12px;padding:12px 14px;color:#fff;font-weight:700;background:linear-gradient(100deg,var(--purple),var(--blue));cursor:pointer}.btn.secondary{background:#343452}.banner{padding:22px;border-radius:18px;margin:12px 0;font-size:24px;font-weight:900;min-height:100px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 0 0 1px #ffffff22}.banner small{font-size:11px;margin-top:5px;letter-spacing:.5px}.b1{background:linear-gradient(110deg,#286acb,#172b68)}.b2{background:linear-gradient(110deg,#f1a900,#a94b0c)}.b3{background:linear-gradient(110deg,#6428ce,#24115f)}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{border-radius:18px;padding:20px 14px;min-height:135px;font-size:21px;font-weight:900}.tile small{display:block;font-size:11px;margin-top:6px}.red{background:linear-gradient(145deg,#9c2146,#45152c)}.green{background:linear-gradient(145deg,#087e60,#123e38)}.section{display:none}.section.active{display:block}.heading{font-size:22px;font-weight:900;margin:18px 2px 12px}.card{background:var(--panel);border:1px solid #2d2d4d;border-radius:16px;padding:14px;margin:9px 0}.item{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:13px}.price{color:var(--gold);font-weight:800}.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(500px,calc(100% - 24px));display:flex;justify-content:space-around;background:#171727ee;border:1px solid #3b3b58;border-radius:22px;padding:10px 4px;backdrop-filter:blur(12px)}.nav button{background:none;border:0;color:#aaa9c4;font-size:11px;font-weight:700;display:flex;flex-direction:column;gap:4px;align-items:center}.nav button strong{font-size:21px}.nav button.active{color:#c7aaff}.notice{font-size:12px;color:#aaa9c4;line-height:1.45;margin-top:14px}.pill{display:inline-block;background:#292448;color:#c6b3ff;padding:5px 9px;border-radius:20px;font-size:11px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #414163;background:#0e0e1d;color:white;margin:8px 0}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div class="brand">SEINT <span>DEP</span> SHOP</div><div class="avatar">👤</div></header>
+<section class="balance">
+<div class="small">ТВОЙ БАЛАНС</div><div class="big"><span id="gold">2 222</span> G</div>
+<div class="equiv"><div>🇺🇦 <span class="small">В гривнах</span><br><b id="uah">₴22.22</b></div><div>⭐ <span class="small">В Stars</span><br><b id="stars">56</b></div></div>
+<div class="actions"><button class="btn" onclick="toast('Пополнение подключим после настройки сервера и платежей')">＋ Купить голду</button><button class="btn secondary" onclick="show('profile')">Профиль</button></div>
+</section>
+<div id="home" class="section active">
+<div class="banner b1" onclick="show('games')">🎮 ИГРЫ<small>КАТАЛОГ ТОВАРОВ</small></div>
+<div class="banner b2" onclick="show('cases')">🎁 КЕЙСЫ<small>ТОЛЬКО ФИКСИРОВАННЫЕ НАГРАДЫ</small></div>
+<div class="banner b3" onclick="show('upgrade')">⚡ АПГРЕЙДЕР<small>ОБМЕН ПО ФИКСИРОВАННОМУ КУРСУ</small></div>
+<div class="tiles"><div class="tile red" onclick="show('free')">🎁 ХАЛЯВА<small>ЕЖЕДНЕВНЫЙ ПОДАРОК</small></div><div class="tile green" onclick="show('tasks')">📋 ЗАДАНИЯ<small>ПОЛУЧАЙ G ЗА ЗАДАНИЯ</small></div></div>
+</div>
+<div id="games" class="section"><div class="heading">🎮 Игры и товары</div><div class="card item"><div><b>Игровой товар №1</b><div class="muted">Демо-позиция каталога</div></div><span class="price">500 G</span></div><div class="card item"><div><b>Игровой товар №2</b><div class="muted">Демо-позиция каталога</div></div><span class="price">900 G</span></div></div>
+<div id="cases" class="section"><div class="heading">🎁 Кейсы</div><div class="card"><b>Фиксированный набор</b><p class="muted">Содержимое заранее известно. Это демонстрация каталога, случайных ставок нет.</p><span class="price">300 G</span></div></div>
+<div id="upgrade" class="section"><div class="heading">⚡ Апгрейдер</div><div class="card"><b>Обмен G по фиксированному курсу</b><p class="muted">Здесь позже можно добавить обмен одних товаров на другие с заранее известной стоимостью.</p></div></div>
+<div id="free" class="section"><div class="heading">🎁 Халява</div><div class="card"><b>Ежедневный подарок</b><p class="muted">Демо-награда: 25 G один раз на этом устройстве.</p><button class="btn" onclick="claim()">Забрать 25 G</button></div></div>
+<div id="tasks" class="section"><div class="heading">📋 Задания</div><div class="card"><b>Ознакомиться с магазином</b><p class="muted">Демонстрационное задание — награда 10 G.</p><button class="btn" onclick="task()">Выполнить и получить 10 G</button></div></div>
+<div id="support" class="section"><div class="heading">💬 Поддержка</div><div class="card"><b>Нужна помощь?</b><p class="muted">Здесь позже появится ссылка на аккаунт поддержки магазина.</p></div></div>
+<div id="profile" class="section"><div class="heading">👤 Профиль</div><div class="card"><b>Пользователь</b><p class="muted">Демо-профиль SEINT DEP SHOP</p><p>Баланс: <b id="profilegold">2 222 G</b></p><p class="muted">История операций и привязка Telegram появятся после подключения сервера.</p></div></div>
+<p class="notice">Демонстрационная версия. Баланс хранится только в браузере этого устройства и не является реальными деньгами. Курсы условные: 100 G = ₴1 и 40 G = 1 ⭐. Реальные покупки, переводы и платежи пока не подключены.</p>
+</div>
+<nav class="nav">
+<button class="active" data-page="home" onclick="show('home',this)"><strong>⌂</strong>Главная</button>
+<button data-page="free" onclick="show('free',this)"><strong>🎁</strong>Халява</button>
+<button data-page="tasks" onclick="show('tasks',this)"><strong>✓</strong>Задания</button>
+<button data-page="support" onclick="show('support',this)"><strong>☏</strong>Поддержка</button>
+<button data-page="profile" onclick="show('profile',this)"><strong>♙</strong>Профиль</button>
+</nav>
+</div>
+<script>
+let balance=Number(localStorage.getItem('seint_demo_balance')||2222);
+function fmt(n){return Math.round(n).toLocaleString('ru-RU')}
+function update(){document.getElementById('gold').textContent=fmt(balance);document.getElementById('uah').textContent='₴'+(balance/100).toFixed(2);document.getElementById('stars').textContent=fmt(balance/40);document.getElementById('profilegold').textContent=fmt(balance)+' G';localStorage.setItem('seint_demo_balance',balance)}
+function show(id,btn){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));let b=btn||document.querySelector('[data-page="'+id+'"]');if(b)b.classList.add('active');window.scrollTo(0,0)}
+function toast(t){alert(t)}
+function claim(){if(localStorage.getItem('seint_demo_claimed'))return toast('Подарок уже получен на этом устройстве.');balance+=25;localStorage.setItem('seint_demo_claimed','1');update();toast('Добавлено 25 G! Это демонстрационный баланс.')}
+function task(){if(localStorage.getItem('seint_demo_task'))return toast('Это демо-задание уже выполнено.');balance+=10;localStorage.setItem('seint_demo_task','1');update();toast('Добавлено 10 G! Это демонстрационный баланс.')}
+update();
+</script></body></html>
